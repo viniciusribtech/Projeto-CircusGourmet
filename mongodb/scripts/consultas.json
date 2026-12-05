@@ -1,0 +1,324 @@
+[
+  {
+    "id": 1,
+    "descricao": "Eventos que ainda não pagaram o sinal e acontecem em menos de 10 dias",
+    "colecao": "eventos",
+    "pipeline": [
+      {
+        "$set": {
+          "hoje": {
+            "$dateTrunc": {
+              "date": "$$NOW",
+              "unit": "day"
+            }
+          }
+        }
+      },
+      {
+        "$match": {
+          "orcamento.sinal_pagamento": 0
+        }
+      },
+      {
+        "$match": {
+          "$expr": {
+            "$and": [
+              {
+                "$gte": [
+                  "$data_evento",
+                  "$hoje"
+                ]
+              },
+              {
+                "$lte": [
+                  "$data_evento",
+                  {
+                    "$dateAdd": {
+                      "startDate": "$hoje",
+                      "unit": "day",
+                      "amount": 10
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "id_evento": "$_id",
+          "data_evento": 1,
+          "dias_restantes": {
+            "$dateDiff": {
+              "startDate": "$hoje",
+              "endDate": "$data_evento",
+              "unit": "day"
+            }
+          },
+          "local": 1,
+          "sinal_pagamento": "$orcamento.sinal_pagamento"
+        }
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "descricao": "Cidades com maior volume de eventos nos próximos 30 dias",
+    "colecao": "eventos",
+    "pipeline": [
+      {
+        "$set": {
+          "hoje": {
+            "$dateTrunc": {
+              "date": "$$NOW",
+              "unit": "day"
+            }
+          }
+        }
+      },
+      {
+        "$match": {
+          "$expr": {
+            "$and": [
+              {
+                "$gte": [
+                  "$data_evento",
+                  "$hoje"
+                ]
+              },
+              {
+                "$lte": [
+                  "$data_evento",
+                  {
+                    "$dateAdd": {
+                      "startDate": "$hoje",
+                      "unit": "day",
+                      "amount": 30
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": {
+            "id_cidade": "$cidade.id_cidade",
+            "nome": "$cidade.nome"
+          },
+          "total_eventos": {
+            "$sum": 1
+          }
+        }
+      },
+      {
+        "$sort": {
+          "total_eventos": -1
+        }
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "id_cidade": "$_id.id_cidade",
+          "nome": "$_id.nome",
+          "total_eventos": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "descricao": "Volume total de orçamentos de eventos cancelados",
+    "colecao": "eventos",
+    "pipeline": [
+      {
+        "$match": {
+          "status": "Cancelado"
+        }
+      },
+      {
+        "$group": {
+          "_id": null,
+          "TotalOrcamentosCancelados": {
+            "$sum": "$orcamento.valor_total"
+          }
+        }
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "TotalOrcamentosCancelados": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "descricao": "Serviços presentes em mais de 70% dos eventos de 2026 (carros-chefes)",
+    "colecao": "eventos",
+    "pipeline": [
+      {
+        "$match": {
+          "data_evento": {
+            "$gte": {
+              "$date": "2026-01-01T00:00:00Z"
+            },
+            "$lt": {
+              "$date": "2027-01-01T00:00:00Z"
+            }
+          }
+        }
+      },
+      {
+        "$facet": {
+          "total": [
+            {
+              "$count": "n"
+            }
+          ],
+          "por_servico": [
+            {
+              "$unwind": "$servicos"
+            },
+            {
+              "$group": {
+                "_id": {
+                  "id_servico": "$servicos.id_servico",
+                  "nome": "$servicos.nome"
+                },
+                "eventos": {
+                  "$addToSet": "$_id"
+                }
+              }
+            },
+            {
+              "$project": {
+                "eventos_com_servico": {
+                  "$size": "$eventos"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "$unwind": "$por_servico"
+      },
+      {
+        "$set": {
+          "total_eventos": {
+            "$arrayElemAt": [
+              "$total.n",
+              0
+            ]
+          }
+        }
+      },
+      {
+        "$match": {
+          "$expr": {
+            "$gt": [
+              "$por_servico.eventos_com_servico",
+              {
+                "$multiply": [
+                  "$total_eventos",
+                  0.7
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "id_servico": "$por_servico._id.id_servico",
+          "nome": "$por_servico._id.nome",
+          "eventos_com_servico": "$por_servico.eventos_com_servico",
+          "total_eventos": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "descricao": "Top 3 produtos mais solicitados nos últimos 6 meses",
+    "colecao": "eventos",
+    "pipeline": [
+      {
+        "$set": {
+          "hoje": {
+            "$dateTrunc": {
+              "date": "$$NOW",
+              "unit": "day"
+            }
+          }
+        }
+      },
+      {
+        "$match": {
+          "$expr": {
+            "$gte": [
+              "$data_evento",
+              {
+                "$dateSubtract": {
+                  "startDate": "$hoje",
+                  "unit": "month",
+                  "amount": 6
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$unwind": "$servicos"
+      },
+      {
+        "$lookup": {
+          "from": "servicos",
+          "localField": "servicos.id_servico",
+          "foreignField": "_id",
+          "as": "servico"
+        }
+      },
+      {
+        "$unwind": "$servico"
+      },
+      {
+        "$unwind": "$servico.produtos"
+      },
+      {
+        "$group": {
+          "_id": {
+            "id_produto": "$servico.produtos.id_produto",
+            "nome": "$servico.produtos.nome"
+          },
+          "total_solicitado": {
+            "$sum": "$servico.produtos.quantidade_produto"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "total_solicitado": -1
+        }
+      },
+      {
+        "$limit": 3
+      },
+      {
+        "$project": {
+          "_id": 0,
+          "id_produto": "$_id.id_produto",
+          "nome": "$_id.nome",
+          "total_solicitado": 1
+        }
+      }
+    ]
+  }
+]

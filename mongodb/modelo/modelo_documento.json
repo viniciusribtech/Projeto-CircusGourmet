@@ -1,0 +1,208 @@
+{
+  "banco": "buffet_eventos",
+  "sgbd_destino": "MongoDB",
+  "origem": "MySQL (13 tabelas)",
+  "colecoes": [
+    {
+      "nome": "eventos",
+      "origem_relacional": [
+        "Evento",
+        "Orcamento",
+        "Cidade",
+        "EVENTO_SERVICO",
+        "EVENTO_TERCEIRIZADO",
+        "EVENTO_CARRINHO"
+      ],
+      "papel": "Agregado central; todas as consultas partem dele",
+      "documento": {
+        "_id": "int (id_evento)",
+        "data_evento": "date",
+        "horario_inicio": "string HH:MM",
+        "horario_fim": "string HH:MM",
+        "local": "string",
+        "status": "enum: Confirmado | Pendente | Cancelado",
+        "n_convidados": "int",
+        "id_cliente": "int -> clientes._id",
+        "cidade": {
+          "id_cidade": "int",
+          "nome": "string",
+          "taxa_deslocamento": "double"
+        },
+        "orcamento": {
+          "valor_total": "double",
+          "desconto": "double",
+          "valor_final": "double",
+          "sinal_pagamento": "double"
+        },
+        "carrinhos": [
+          "int -> carrinhos._id"
+        ],
+        "servicos": [
+          {
+            "id_servico": "int -> servicos._id",
+            "nome": "string",
+            "quantidade": "int",
+            "preco_praticado": "double"
+          }
+        ],
+        "terceirizados": [
+          {
+            "id_terceirizado": "int -> terceirizados._id",
+            "nome": "string",
+            "custo_mao_de_obra": "double"
+          }
+        ]
+      },
+      "indices": [
+        "data_evento",
+        "status",
+        "cidade.id_cidade",
+        "id_cliente",
+        "orcamento.sinal_pagamento"
+      ]
+    },
+    {
+      "nome": "servicos",
+      "origem_relacional": [
+        "Servico",
+        "Categoria",
+        "Preco_convidado",
+        "SERVICO_PRODUTO"
+      ],
+      "papel": "Catálogo de serviços",
+      "documento": {
+        "_id": "int (id_servico)",
+        "nome": "string",
+        "descricao": "string",
+        "preco_base": "double",
+        "categoria": {
+          "id_categoria": "int",
+          "nome_categoria": "string",
+          "descricao": "string"
+        },
+        "faixas_preco": [
+          {
+            "preco_por_pessoa": "double",
+            "qtd_min_convidados": "int",
+            "qtd_max_convidados": "int"
+          }
+        ],
+        "produtos": [
+          {
+            "id_produto": "int -> produtos._id",
+            "nome": "string",
+            "quantidade_produto": "int",
+            "custo_unitario": "double"
+          }
+        ]
+      },
+      "indices": [
+        "categoria.id_categoria"
+      ]
+    },
+    {
+      "nome": "clientes",
+      "origem_relacional": [
+        "Cliente"
+      ],
+      "documento": {
+        "_id": "int (id_cliente)",
+        "nome": "string",
+        "telefone": "string"
+      }
+    },
+    {
+      "nome": "cidades",
+      "origem_relacional": [
+        "Cidade"
+      ],
+      "papel": "Catálogo de cidades atendidas",
+      "documento": {
+        "_id": "int (id_cidade)",
+        "nome": "string",
+        "taxa_deslocamento": "double"
+      }
+    },
+    {
+      "nome": "produtos",
+      "origem_relacional": [
+        "Produto"
+      ],
+      "documento": {
+        "_id": "int (id_produto)",
+        "nome": "string"
+      }
+    },
+    {
+      "nome": "carrinhos",
+      "origem_relacional": [
+        "Carrinho"
+      ],
+      "documento": {
+        "_id": "int (id_carrinho)",
+        "tipo_base": "string",
+        "capacidade": "int",
+        "ativo": "bool"
+      }
+    },
+    {
+      "nome": "terceirizados",
+      "origem_relacional": [
+        "Terceirizado"
+      ],
+      "documento": {
+        "_id": "int (id_terceirizado)",
+        "nome": "string",
+        "telefone": "string",
+        "trabalho_hora": "double"
+      }
+    }
+  ],
+  "relacionamentos": [
+    {
+      "relacional": "Evento 1:1 Orcamento",
+      "estrategia": "EMBUTIDO (eventos.orcamento)",
+      "justificativa": "Relação 1:1 (FK UNIQUE, ON DELETE CASCADE): o orçamento só existe com o evento e é sempre lido junto."
+    },
+    {
+      "relacional": "Evento N:1 Cidade",
+      "estrategia": "EMBUTIDO como snapshot (eventos.cidade) + coleção cidades",
+      "justificativa": "Dado pequeno, lido com o evento; guarda a taxa de deslocamento vigente na data do evento. A coleção cidades segue como catálogo."
+    },
+    {
+      "relacional": "Evento N:1 Cliente",
+      "estrategia": "REFERÊNCIA (eventos.id_cliente)",
+      "justificativa": "Cliente tem vários eventos e seus dados mudam de forma independente; evita duplicação."
+    },
+    {
+      "relacional": "Evento N:N Servico (EVENTO_SERVICO)",
+      "estrategia": "EMBUTIDO array com referência (eventos.servicos[])",
+      "justificativa": "A tabela associativa tem atributos (quantidade, preco_praticado) que pertencem ao evento; guarda também o nome para leitura rápida."
+    },
+    {
+      "relacional": "Evento N:N Terceirizado (EVENTO_TERCEIRIZADO)",
+      "estrategia": "EMBUTIDO array com referência (eventos.terceirizados[])",
+      "justificativa": "Associativa com atributo (custo_mao_de_obra)."
+    },
+    {
+      "relacional": "Evento N:N Carrinho (EVENTO_CARRINHO)",
+      "estrategia": "ARRAY DE REFERÊNCIAS (eventos.carrinhos[])",
+      "justificativa": "Associativa sem atributos; basta a lista de ids. Carrinho tem estado próprio (ativo), por isso não é copiado."
+    },
+    {
+      "relacional": "Servico N:1 Categoria",
+      "estrategia": "EMBUTIDO (servicos.categoria)",
+      "justificativa": "Categoria é pequena, só tem nome e descrição e é lida junto do serviço."
+    },
+    {
+      "relacional": "Servico 1:N Preco_convidado",
+      "estrategia": "EMBUTIDO array (servicos.faixas_preco[])",
+      "justificativa": "Faixas pertencem a um único serviço e nunca são consultadas sozinhas."
+    },
+    {
+      "relacional": "Servico N:N Produto (SERVICO_PRODUTO)",
+      "estrategia": "EMBUTIDO array com referência (servicos.produtos[])",
+      "justificativa": "Associativa com atributos (quantidade_produto, custo_unitario); produtos continuam em coleção própria."
+    }
+  ]
+}
