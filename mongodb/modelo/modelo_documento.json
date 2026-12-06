@@ -1,7 +1,7 @@
 {
   "banco": "buffet_eventos",
   "sgbd_destino": "MongoDB",
-  "origem": "MySQL (13 tabelas)",
+  "origem": "MySQL (14 tabelas)",
   "colecoes": [
     {
       "nome": "eventos",
