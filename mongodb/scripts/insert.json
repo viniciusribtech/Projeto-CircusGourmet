@@ -626,7 +626,7 @@
       {
         "_id": 1,
         "data_evento": {
-          "$date": "2026-05-17T00:00:00Z"
+          "$date": "2026-12-17T00:00:00Z"
         },
         "horario_inicio": "18:00",
         "horario_fim": "23:00",
@@ -667,7 +667,7 @@
       {
         "_id": 2,
         "data_evento": {
-          "$date": "2026-06-29T00:00:00Z"
+          "$date": "2026-12-29T00:00:00Z"
         },
         "horario_inicio": "19:00",
         "horario_fim": "00:00",
@@ -714,7 +714,7 @@
       {
         "_id": 3,
         "data_evento": {
-          "$date": "2026-06-21T00:00:00Z"
+          "$date": "2026-12-15T00:00:00Z"
         },
         "horario_inicio": "17:00",
         "horario_fim": "22:00",
