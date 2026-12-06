@@ -8,7 +8,9 @@
         "$set": {
           "hoje": {
             "$dateTrunc": {
-              "date": "$$NOW",
+              "date": {
+                "$date": "2026-06-15T00:00:00Z"
+              },
               "unit": "day"
             }
           }
@@ -72,7 +74,9 @@
         "$set": {
           "hoje": {
             "$dateTrunc": {
-              "date": "$$NOW",
+              "date": {
+                "$date": "2026-06-15T00:00:00Z"
+              },
               "unit": "day"
             }
           }
@@ -238,8 +242,7 @@
           "_id": 0,
           "id_servico": "$por_servico._id.id_servico",
           "nome": "$por_servico._id.nome",
-          "eventos_com_servico": "$por_servico.eventos_com_servico",
-          "total_eventos": 1
+          "eventos_com_servico": "$por_servico.eventos_com_servico"
         }
       }
     ]
@@ -253,7 +256,9 @@
         "$set": {
           "hoje": {
             "$dateTrunc": {
-              "date": "$$NOW",
+              "date": {
+                "$date": "2026-06-15T00:00:00Z"
+              },
               "unit": "day"
             }
           }
