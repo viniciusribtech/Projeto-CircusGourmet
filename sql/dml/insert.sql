@@ -156,9 +156,9 @@ fk_Cliente_id_cliente,
 fk_Cidade_id_cidade
 )
 VALUES
-('2026-05-17', '18:00:00', 'Salão Imperial', 'Confirmado', 120, '23:00:00', 1, 1),
-('2026-06-29', '19:00:00', 'Espaço Fest', 'Confirmado', 80, '00:00:00', 2, 1),
-('2026-06-21', '17:00:00', 'Chácara Verde', 'Pendente', 150, '22:00:00', 3, 3),
+('2026-12-17', '18:00:00', 'Salão Imperial', 'Confirmado', 120, '23:00:00', 1, 1),
+('2026-12-29', '19:00:00', 'Espaço Fest', 'Confirmado', 80, '00:00:00', 2, 1),
+('2026-12-15', '17:00:00', 'Chácara Verde', 'Pendente', 150, '22:00:00', 3, 3),
 ('2026-07-07', '18:30:00', 'Buffet Real', 'Confirmado', 90, '23:30:00', 4, 1),
 ('2026-04-11', '16:00:00', 'Área Vip', 'Cancelado', 60, '21:00:00', 5, 5),
 ('2026-05-01', '20:00:00', 'Casa de Eventos', 'Confirmado', 200, '02:00:00', 6, 6),
