@@ -1,0 +1,406 @@
+[
+  {
+    "_id": 1,
+    "data_evento": {
+      "$date": "2026-05-17T00:00:00Z"
+    },
+    "horario_inicio": "18:00",
+    "horario_fim": "23:00",
+    "local": "Salão Imperial",
+    "status": "Confirmado",
+    "n_convidados": 120,
+    "id_cliente": 1,
+    "cidade": {
+      "id_cidade": 1,
+      "nome": "Vitória da Conquista",
+      "taxa_deslocamento": 50
+    },
+    "orcamento": {
+      "valor_total": 3000,
+      "desconto": 200,
+      "valor_final": 2800,
+      "sinal_pagamento": 1000
+    },
+    "carrinhos": [
+      1
+    ],
+    "servicos": [
+      {
+        "id_servico": 1,
+        "nome": "Bar de Drinks",
+        "quantidade": 1,
+        "preco_praticado": 15
+      },
+      {
+        "id_servico": 3,
+        "nome": "Açaí Premium",
+        "quantidade": 1,
+        "preco_praticado": 20
+      }
+    ],
+    "terceirizados": []
+  },
+  {
+    "_id": 2,
+    "data_evento": {
+      "$date": "2026-06-29T00:00:00Z"
+    },
+    "horario_inicio": "19:00",
+    "horario_fim": "00:00",
+    "local": "Espaço Fest",
+    "status": "Confirmado",
+    "n_convidados": 80,
+    "id_cliente": 2,
+    "cidade": {
+      "id_cidade": 1,
+      "nome": "Vitória da Conquista",
+      "taxa_deslocamento": 50
+    },
+    "orcamento": {
+      "valor_total": 2500,
+      "desconto": 100,
+      "valor_final": 2400,
+      "sinal_pagamento": 800
+    },
+    "carrinhos": [
+      4,
+      5
+    ],
+    "servicos": [
+      {
+        "id_servico": 1,
+        "nome": "Bar de Drinks",
+        "quantidade": 1,
+        "preco_praticado": 12
+      }
+    ],
+    "terceirizados": [
+      {
+        "id_terceirizado": 1,
+        "nome": "Carlos Drinks",
+        "custo_mao_de_obra": 300
+      },
+      {
+        "id_terceirizado": 2,
+        "nome": "Pedro Garçom",
+        "custo_mao_de_obra": 250
+      }
+    ]
+  },
+  {
+    "_id": 3,
+    "data_evento": {
+      "$date": "2026-06-21T00:00:00Z"
+    },
+    "horario_inicio": "17:00",
+    "horario_fim": "22:00",
+    "local": "Chácara Verde",
+    "status": "Pendente",
+    "n_convidados": 150,
+    "id_cliente": 3,
+    "cidade": {
+      "id_cidade": 3,
+      "nome": "Itapetinga",
+      "taxa_deslocamento": 80
+    },
+    "orcamento": {
+      "valor_total": 5000,
+      "desconto": 500,
+      "valor_final": 4500,
+      "sinal_pagamento": 0
+    },
+    "carrinhos": [
+      2
+    ],
+    "servicos": [
+      {
+        "id_servico": 1,
+        "nome": "Bar de Drinks",
+        "quantidade": 1,
+        "preco_praticado": 15
+      }
+    ],
+    "terceirizados": []
+  },
+  {
+    "_id": 4,
+    "data_evento": {
+      "$date": "2026-07-07T00:00:00Z"
+    },
+    "horario_inicio": "18:30",
+    "horario_fim": "23:30",
+    "local": "Buffet Real",
+    "status": "Confirmado",
+    "n_convidados": 90,
+    "id_cliente": 4,
+    "cidade": {
+      "id_cidade": 1,
+      "nome": "Vitória da Conquista",
+      "taxa_deslocamento": 50
+    },
+    "orcamento": {
+      "valor_total": 3500,
+      "desconto": 0,
+      "valor_final": 3500,
+      "sinal_pagamento": 1000
+    },
+    "carrinhos": [
+      7,
+      8
+    ],
+    "servicos": [
+      {
+        "id_servico": 1,
+        "nome": "Bar de Drinks",
+        "quantidade": 1,
+        "preco_praticado": 12
+      }
+    ],
+    "terceirizados": [
+      {
+        "id_terceirizado": 3,
+        "nome": "Lucas Bartender",
+        "custo_mao_de_obra": 300
+      }
+    ]
+  },
+  {
+    "_id": 5,
+    "data_evento": {
+      "$date": "2026-04-11T00:00:00Z"
+    },
+    "horario_inicio": "16:00",
+    "horario_fim": "21:00",
+    "local": "Área Vip",
+    "status": "Cancelado",
+    "n_convidados": 60,
+    "id_cliente": 5,
+    "cidade": {
+      "id_cidade": 5,
+      "nome": "Planalto",
+      "taxa_deslocamento": 40
+    },
+    "orcamento": {
+      "valor_total": 2000,
+      "desconto": 150,
+      "valor_final": 1850,
+      "sinal_pagamento": 700
+    },
+    "carrinhos": [
+      4
+    ],
+    "servicos": [],
+    "terceirizados": []
+  },
+  {
+    "_id": 6,
+    "data_evento": {
+      "$date": "2026-05-01T00:00:00Z"
+    },
+    "horario_inicio": "20:00",
+    "horario_fim": "02:00",
+    "local": "Casa de Eventos",
+    "status": "Confirmado",
+    "n_convidados": 200,
+    "id_cliente": 6,
+    "cidade": {
+      "id_cidade": 6,
+      "nome": "Jequié",
+      "taxa_deslocamento": 90
+    },
+    "orcamento": {
+      "valor_total": 7000,
+      "desconto": 700,
+      "valor_final": 6300,
+      "sinal_pagamento": 2500
+    },
+    "carrinhos": [
+      7,
+      10
+    ],
+    "servicos": [
+      {
+        "id_servico": 1,
+        "nome": "Bar de Drinks",
+        "quantidade": 1,
+        "preco_praticado": 12
+      }
+    ],
+    "terceirizados": [
+      {
+        "id_terceirizado": 4,
+        "nome": "Rafael Cozinheiro",
+        "custo_mao_de_obra": 150
+      },
+      {
+        "id_terceirizado": 5,
+        "nome": "Thiago Eventos",
+        "custo_mao_de_obra": 200
+      },
+      {
+        "id_terceirizado": 6,
+        "nome": "Marcos Buffet",
+        "custo_mao_de_obra": 400
+      }
+    ]
+  },
+  {
+    "_id": 7,
+    "data_evento": {
+      "$date": "2026-05-15T00:00:00Z"
+    },
+    "horario_inicio": "15:00",
+    "horario_fim": "20:00",
+    "local": "Espaço Kids",
+    "status": "Pendente",
+    "n_convidados": 70,
+    "id_cliente": 7,
+    "cidade": {
+      "id_cidade": 7,
+      "nome": "Itambé",
+      "taxa_deslocamento": 70
+    },
+    "orcamento": {
+      "valor_total": 2800,
+      "desconto": 200,
+      "valor_final": 2600,
+      "sinal_pagamento": 900
+    },
+    "carrinhos": [
+      2
+    ],
+    "servicos": [
+      {
+        "id_servico": 1,
+        "nome": "Bar de Drinks",
+        "quantidade": 1,
+        "preco_praticado": 15
+      }
+    ],
+    "terceirizados": []
+  },
+  {
+    "_id": 8,
+    "data_evento": {
+      "$date": "2026-04-17T00:00:00Z"
+    },
+    "horario_inicio": "19:30",
+    "horario_fim": "00:30",
+    "local": "Salão Ouro",
+    "status": "Cancelado",
+    "n_convidados": 110,
+    "id_cliente": 8,
+    "cidade": {
+      "id_cidade": 8,
+      "nome": "Brumado",
+      "taxa_deslocamento": 120
+    },
+    "orcamento": {
+      "valor_total": 4200,
+      "desconto": 350,
+      "valor_final": 3850,
+      "sinal_pagamento": 1200
+    },
+    "carrinhos": [
+      8,
+      10
+    ],
+    "servicos": [
+      {
+        "id_servico": 1,
+        "nome": "Bar de Drinks",
+        "quantidade": 1,
+        "preco_praticado": 12
+      },
+      {
+        "id_servico": 10,
+        "nome": "Pipoca Gourmet",
+        "quantidade": 1,
+        "preco_praticado": 10
+      }
+    ],
+    "terceirizados": [
+      {
+        "id_terceirizado": 7,
+        "nome": "Felipe Chef",
+        "custo_mao_de_obra": 450
+      }
+    ]
+  },
+  {
+    "_id": 9,
+    "data_evento": {
+      "$date": "2026-03-20T00:00:00Z"
+    },
+    "horario_inicio": "18:00",
+    "horario_fim": "01:00",
+    "local": "Fazenda Bela Vista",
+    "status": "Cancelado",
+    "n_convidados": 180,
+    "id_cliente": 9,
+    "cidade": {
+      "id_cidade": 9,
+      "nome": "Guanambi",
+      "taxa_deslocamento": 150
+    },
+    "orcamento": {
+      "valor_total": 6500,
+      "desconto": 500,
+      "valor_final": 6000,
+      "sinal_pagamento": 2000
+    },
+    "carrinhos": [
+      5
+    ],
+    "servicos": [],
+    "terceirizados": []
+  },
+  {
+    "_id": 10,
+    "data_evento": {
+      "$date": "2026-06-15T00:00:00Z"
+    },
+    "horario_inicio": "21:00",
+    "horario_fim": "05:00",
+    "local": "Clube Central",
+    "status": "Confirmado",
+    "n_convidados": 250,
+    "id_cliente": 10,
+    "cidade": {
+      "id_cidade": 10,
+      "nome": "Ilhéus",
+      "taxa_deslocamento": 200
+    },
+    "orcamento": {
+      "valor_total": 9000,
+      "desconto": 100,
+      "valor_final": 8000,
+      "sinal_pagamento": 3000
+    },
+    "carrinhos": [
+      7,
+      8,
+      10
+    ],
+    "servicos": [
+      {
+        "id_servico": 1,
+        "nome": "Bar de Drinks",
+        "quantidade": 1,
+        "preco_praticado": 12
+      }
+    ],
+    "terceirizados": [
+      {
+        "id_terceirizado": 8,
+        "nome": "André Garçom",
+        "custo_mao_de_obra": 200
+      },
+      {
+        "id_terceirizado": 9,
+        "nome": "Diego Drinks",
+        "custo_mao_de_obra": 150
+      }
+    ]
+  }
+]

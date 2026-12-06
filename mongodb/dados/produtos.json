@@ -1,0 +1,46 @@
+[
+  {
+    "_id": 1,
+    "nome": "Leite Condensado"
+  },
+  {
+    "_id": 2,
+    "nome": "Granola"
+  },
+  {
+    "_id": 3,
+    "nome": "Morango"
+  },
+  {
+    "_id": 4,
+    "nome": "Vodka"
+  },
+  {
+    "_id": 5,
+    "nome": "Leite"
+  },
+  {
+    "_id": 6,
+    "nome": "Chocolate"
+  },
+  {
+    "_id": 7,
+    "nome": "Refrigerante"
+  },
+  {
+    "_id": 8,
+    "nome": "Queijo"
+  },
+  {
+    "_id": 9,
+    "nome": "Presunto"
+  },
+  {
+    "_id": 10,
+    "nome": "Café"
+  },
+  {
+    "_id": 11,
+    "nome": "Acucar"
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "_id": 1,
+    "nome": "Vitória da Conquista",
+    "taxa_deslocamento": 50
+  },
+  {
+    "_id": 2,
+    "nome": "Barra do Choça",
+    "taxa_deslocamento": 30
+  },
+  {
+    "_id": 3,
+    "nome": "Itapetinga",
+    "taxa_deslocamento": 80
+  },
+  {
+    "_id": 4,
+    "nome": "Poções",
+    "taxa_deslocamento": 60
+  },
+  {
+    "_id": 5,
+    "nome": "Planalto",
+    "taxa_deslocamento": 40
+  },
+  {
+    "_id": 6,
+    "nome": "Jequié",
+    "taxa_deslocamento": 90
+  },
+  {
+    "_id": 7,
+    "nome": "Itambé",
+    "taxa_deslocamento": 70
+  },
+  {
+    "_id": 8,
+    "nome": "Brumado",
+    "taxa_deslocamento": 120
+  },
+  {
+    "_id": 9,
+    "nome": "Guanambi",
+    "taxa_deslocamento": 150
+  },
+  {
+    "_id": 10,
+    "nome": "Ilhéus",
+    "taxa_deslocamento": 200
+  }
+]

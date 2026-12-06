@@ -1,0 +1,62 @@
+[
+  {
+    "_id": 1,
+    "nome": "Carlos Drinks",
+    "telefone": "77999991111",
+    "trabalho_hora": 50
+  },
+  {
+    "_id": 2,
+    "nome": "Pedro Garçom",
+    "telefone": "77999992222",
+    "trabalho_hora": 40
+  },
+  {
+    "_id": 3,
+    "nome": "Lucas Bartender",
+    "telefone": "77999993333",
+    "trabalho_hora": 60
+  },
+  {
+    "_id": 4,
+    "nome": "Rafael Cozinheiro",
+    "telefone": "77999994444",
+    "trabalho_hora": 55
+  },
+  {
+    "_id": 5,
+    "nome": "Thiago Eventos",
+    "telefone": "77999995555",
+    "trabalho_hora": 45
+  },
+  {
+    "_id": 6,
+    "nome": "Marcos Buffet",
+    "telefone": "77999996666",
+    "trabalho_hora": 70
+  },
+  {
+    "_id": 7,
+    "nome": "Felipe Chef",
+    "telefone": "77999997777",
+    "trabalho_hora": 65
+  },
+  {
+    "_id": 8,
+    "nome": "André Garçom",
+    "telefone": "77999998888",
+    "trabalho_hora": 50
+  },
+  {
+    "_id": 9,
+    "nome": "Diego Drinks",
+    "telefone": "77999999999",
+    "trabalho_hora": 75
+  },
+  {
+    "_id": 10,
+    "nome": "Paulo Churrasqueiro",
+    "telefone": "77999990000",
+    "trabalho_hora": 80
+  }
+]

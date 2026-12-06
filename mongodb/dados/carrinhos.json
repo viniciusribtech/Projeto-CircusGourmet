@@ -1,0 +1,62 @@
+[
+  {
+    "_id": 1,
+    "tipo_base": "Pequeno",
+    "capacidade": 50,
+    "ativo": true
+  },
+  {
+    "_id": 2,
+    "tipo_base": "Pequeno",
+    "capacidade": 50,
+    "ativo": true
+  },
+  {
+    "_id": 3,
+    "tipo_base": "Pequeno",
+    "capacidade": 50,
+    "ativo": false
+  },
+  {
+    "_id": 4,
+    "tipo_base": "Medio",
+    "capacidade": 100,
+    "ativo": true
+  },
+  {
+    "_id": 5,
+    "tipo_base": "Medio",
+    "capacidade": 100,
+    "ativo": true
+  },
+  {
+    "_id": 6,
+    "tipo_base": "Medio",
+    "capacidade": 100,
+    "ativo": true
+  },
+  {
+    "_id": 7,
+    "tipo_base": "Grande",
+    "capacidade": 200,
+    "ativo": true
+  },
+  {
+    "_id": 8,
+    "tipo_base": "Grande",
+    "capacidade": 200,
+    "ativo": true
+  },
+  {
+    "_id": 9,
+    "tipo_base": "Grande",
+    "capacidade": 250,
+    "ativo": false
+  },
+  {
+    "_id": 10,
+    "tipo_base": "Grande",
+    "capacidade": 300,
+    "ativo": true
+  }
+]

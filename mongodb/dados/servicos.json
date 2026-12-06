@@ -1,0 +1,329 @@
+[
+  {
+    "_id": 1,
+    "nome": "Bar de Drinks",
+    "descricao": "Drinks alcoólicos e não alcoólicos",
+    "preco_base": 15,
+    "categoria": {
+      "id_categoria": 1,
+      "nome_categoria": "Bebidas",
+      "descricao": "Serviços de bebidas e drinks"
+    },
+    "faixas_preco": [
+      {
+        "preco_por_pessoa": 15,
+        "qtd_min_convidados": 1,
+        "qtd_max_convidados": 50
+      },
+      {
+        "preco_por_pessoa": 12,
+        "qtd_min_convidados": 51,
+        "qtd_max_convidados": 100
+      }
+    ],
+    "produtos": [
+      {
+        "id_produto": 4,
+        "nome": "Vodka",
+        "quantidade_produto": 5,
+        "custo_unitario": 40
+      },
+      {
+        "id_produto": 7,
+        "nome": "Refrigerante",
+        "quantidade_produto": 20,
+        "custo_unitario": 3.5
+      }
+    ]
+  },
+  {
+    "_id": 2,
+    "nome": "Coffee Break Executivo",
+    "descricao": "Coffee break para empresas",
+    "preco_base": 18,
+    "categoria": {
+      "id_categoria": 5,
+      "nome_categoria": "Corporativo",
+      "descricao": "Serviços para empresas"
+    },
+    "faixas_preco": [
+      {
+        "preco_por_pessoa": 18,
+        "qtd_min_convidados": 1,
+        "qtd_max_convidados": 50
+      },
+      {
+        "preco_por_pessoa": 15,
+        "qtd_min_convidados": 51,
+        "qtd_max_convidados": 100
+      }
+    ],
+    "produtos": [
+      {
+        "id_produto": 10,
+        "nome": "Café",
+        "quantidade_produto": 15,
+        "custo_unitario": 1.5
+      },
+      {
+        "id_produto": 5,
+        "nome": "Leite",
+        "quantidade_produto": 10,
+        "custo_unitario": 2
+      }
+    ]
+  },
+  {
+    "_id": 3,
+    "nome": "Açaí Premium",
+    "descricao": "Estação completa de açaí",
+    "preco_base": 20,
+    "categoria": {
+      "id_categoria": 2,
+      "nome_categoria": "Sobremesas",
+      "descricao": "Serviços doces e sobremesas"
+    },
+    "faixas_preco": [
+      {
+        "preco_por_pessoa": 20,
+        "qtd_min_convidados": 1,
+        "qtd_max_convidados": 50
+      },
+      {
+        "preco_por_pessoa": 17,
+        "qtd_min_convidados": 51,
+        "qtd_max_convidados": 100
+      }
+    ],
+    "produtos": [
+      {
+        "id_produto": 2,
+        "nome": "Granola",
+        "quantidade_produto": 50,
+        "custo_unitario": 1.5
+      },
+      {
+        "id_produto": 3,
+        "nome": "Morango",
+        "quantidade_produto": 40,
+        "custo_unitario": 2.5
+      },
+      {
+        "id_produto": 1,
+        "nome": "Leite Condensado",
+        "quantidade_produto": 20,
+        "custo_unitario": 4
+      }
+    ]
+  },
+  {
+    "_id": 4,
+    "nome": "Sorvete Tropical",
+    "descricao": "Ilha de sorvetes",
+    "preco_base": 25,
+    "categoria": {
+      "id_categoria": 2,
+      "nome_categoria": "Sobremesas",
+      "descricao": "Serviços doces e sobremesas"
+    },
+    "faixas_preco": [
+      {
+        "preco_por_pessoa": 25,
+        "qtd_min_convidados": 1,
+        "qtd_max_convidados": 50
+      },
+      {
+        "preco_por_pessoa": 22,
+        "qtd_min_convidados": 51,
+        "qtd_max_convidados": 100
+      }
+    ],
+    "produtos": [
+      {
+        "id_produto": 6,
+        "nome": "Chocolate",
+        "quantidade_produto": 25,
+        "custo_unitario": 2.5
+      },
+      {
+        "id_produto": 3,
+        "nome": "Morango",
+        "quantidade_produto": 20,
+        "custo_unitario": 2.5
+      },
+      {
+        "id_produto": 1,
+        "nome": "Leite Condensado",
+        "quantidade_produto": 15,
+        "custo_unitario": 4
+      }
+    ]
+  },
+  {
+    "_id": 5,
+    "nome": "Churros Fest",
+    "descricao": "Churros recheados",
+    "preco_base": 30,
+    "categoria": {
+      "id_categoria": 2,
+      "nome_categoria": "Sobremesas",
+      "descricao": "Serviços doces e sobremesas"
+    },
+    "faixas_preco": [
+      {
+        "preco_por_pessoa": 30,
+        "qtd_min_convidados": 1,
+        "qtd_max_convidados": 50
+      },
+      {
+        "preco_por_pessoa": 28,
+        "qtd_min_convidados": 51,
+        "qtd_max_convidados": 100
+      }
+    ],
+    "produtos": [
+      {
+        "id_produto": 6,
+        "nome": "Chocolate",
+        "quantidade_produto": 20,
+        "custo_unitario": 2.5
+      },
+      {
+        "id_produto": 1,
+        "nome": "Leite Condensado",
+        "quantidade_produto": 30,
+        "custo_unitario": 4
+      }
+    ]
+  },
+  {
+    "_id": 6,
+    "nome": "Hambúrguer Artesanal",
+    "descricao": "Mini hambúrguer gourmet",
+    "preco_base": 22,
+    "categoria": {
+      "id_categoria": 3,
+      "nome_categoria": "Salgados",
+      "descricao": "Lanches e refeições"
+    },
+    "faixas_preco": [],
+    "produtos": [
+      {
+        "id_produto": 8,
+        "nome": "Queijo",
+        "quantidade_produto": 30,
+        "custo_unitario": 3
+      },
+      {
+        "id_produto": 9,
+        "nome": "Presunto",
+        "quantidade_produto": 30,
+        "custo_unitario": 2.5
+      }
+    ]
+  },
+  {
+    "_id": 7,
+    "nome": "Pizza Express",
+    "descricao": "Rodízio de pizza",
+    "preco_base": 28,
+    "categoria": {
+      "id_categoria": 3,
+      "nome_categoria": "Salgados",
+      "descricao": "Lanches e refeições"
+    },
+    "faixas_preco": [],
+    "produtos": [
+      {
+        "id_produto": 8,
+        "nome": "Queijo",
+        "quantidade_produto": 40,
+        "custo_unitario": 3
+      },
+      {
+        "id_produto": 9,
+        "nome": "Presunto",
+        "quantidade_produto": 35,
+        "custo_unitario": 2.5
+      }
+    ]
+  },
+  {
+    "_id": 8,
+    "nome": "Crepe Gourmet",
+    "descricao": "Crepes doces e salgados",
+    "preco_base": 18,
+    "categoria": {
+      "id_categoria": 3,
+      "nome_categoria": "Salgados",
+      "descricao": "Lanches e refeições"
+    },
+    "faixas_preco": [],
+    "produtos": [
+      {
+        "id_produto": 6,
+        "nome": "Chocolate",
+        "quantidade_produto": 15,
+        "custo_unitario": 2.5
+      },
+      {
+        "id_produto": 8,
+        "nome": "Queijo",
+        "quantidade_produto": 20,
+        "custo_unitario": 3
+      },
+      {
+        "id_produto": 9,
+        "nome": "Presunto",
+        "quantidade_produto": 15,
+        "custo_unitario": 2.5
+      }
+    ]
+  },
+  {
+    "_id": 9,
+    "nome": "Algodão Doce Kids",
+    "descricao": "Algodão doce colorido",
+    "preco_base": 10,
+    "categoria": {
+      "id_categoria": 4,
+      "nome_categoria": "Infantil",
+      "descricao": "Serviços voltados para crianças"
+    },
+    "faixas_preco": [],
+    "produtos": [
+      {
+        "id_produto": 11,
+        "nome": "Acucar",
+        "quantidade_produto": 25,
+        "custo_unitario": 1
+      }
+    ]
+  },
+  {
+    "_id": 10,
+    "nome": "Pipoca Gourmet",
+    "descricao": "Pipocas especiais",
+    "preco_base": 12,
+    "categoria": {
+      "id_categoria": 4,
+      "nome_categoria": "Infantil",
+      "descricao": "Serviços voltados para crianças"
+    },
+    "faixas_preco": [],
+    "produtos": [
+      {
+        "id_produto": 1,
+        "nome": "Leite Condensado",
+        "quantidade_produto": 15,
+        "custo_unitario": 4
+      },
+      {
+        "id_produto": 6,
+        "nome": "Chocolate",
+        "quantidade_produto": 10,
+        "custo_unitario": 2.5
+      }
+    ]
+  }
+]
